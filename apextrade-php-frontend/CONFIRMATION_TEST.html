@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation Dialog Component Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { padding: 2rem; background: #f8f9fa; }
+        .test-section { background: white; padding: 2rem; border-radius: 0.5rem; margin-bottom: 1rem; box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075); }
+        .results { background: #f0f0f0; padding: 1rem; border-radius: 0.5rem; font-family: monospace; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="bi bi-check-circle"></i> Confirmation Dialog Component Test</h1>
+        <p class="text-muted">Testing component initialization and functionality</p>
+
+        <div class="test-section">
+            <h3>Component Status</h3>
+            <div id="componentStatus" class="alert alert-info">
+                <i class="bi bi-hourglass-split"></i> Loading component...
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test Buttons</h3>
+            <div class="btn-group-vertical w-100" role="group">
+                <button type="button" class="btn btn-danger text-start" onclick="testDelete()">
+                    <i class="bi bi-trash"></i> Test Delete
+                </button>
+                <button type="button" class="btn btn-warning text-start" onclick="testBan()">
+                    <i class="bi bi-ban"></i> Test Ban
+                </button>
+                <button type="button" class="btn btn-warning text-start" onclick="testSuspend()">
+                    <i class="bi bi-pause-circle"></i> Test Suspend
+                </button>
+                <button type="button" class="btn btn-warning text-start" onclick="testForceClose()">
+                    <i class="bi bi-x-circle"></i> Test Force Close
+                </button>
+                <button type="button" class="btn btn-success text-start" onclick="testApprove()">
+                    <i class="bi bi-check-circle"></i> Test Approve
+                </button>
+                <button type="button" class="btn btn-outline-danger text-start" onclick="testReject()">
+                    <i class="bi bi-x-circle"></i> Test Reject
+                </button>
+                <button type="button" class="btn btn-info text-start" onclick="testGeneric()">
+                    <i class="bi bi-question-circle"></i> Test Generic
+                </button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test Results</h3>
+            <div id="testResults" class="results">
+                <p>Click buttons above to test. Results will appear here.</p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h4>Expected Behavior</h4>
+            <ul>
+                <li>Clicking a button should display the confirmation modal</li>
+                <li>Modal should have appropriate title and warning messages</li>
+                <li>Header color should match action severity</li>
+                <li>Confirm button should trigger onConfirm callback</li>
+                <li>Cancel button should close modal without action</li>
+                <li>ESC key should dismiss modal</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Confirmation Component (from actual implementation) -->
+    <script>
+        // Note: In actual pages, this would be loaded from:
+        // <script src="<?php echo asset('js/components/confirmation.js'); ?>"></script>
+        
+        /**
+         * Confirmation Dialog Component
+         * (Inline for testing - normally loaded from confirmation.js)
+         */
+        class ConfirmationDialog {
+            constructor() {
+                this.modalElement = null;
+                this.modalInstance = null;
+                this.onConfirm = null;
+                this.onCancel = null;
+                this.actionType = 'generic';
+                this.initModal();
+            }
+            
+            initModal() {
+                this.modalElement = document.getElementById('confirmationModal');
+                if (!this.modalElement) {
+                    this.createModal();
+                }
+                this.modalInstance = new bootstrap.Modal(this.modalElement);
+                this.setupEventListeners();
+            }
+            
+            createModal() {
+                const modal = document.createElement('div');
+                modal.id = 'confirmationModal';
+                modal.className = 'modal fade';
+                modal.setAttribute('tabindex', '-1');
+                modal.setAttribute('data-bs-backdrop', 'static');
+                modal.setAttribute('data-bs-keyboard', 'false');
+                
+                modal.innerHTML = `
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header bg-danger text-white" id="confirmationHeader">
+                                <h5 class="modal-title">
+                                    <i class="bi bi-exclamation-triangle"></i> 
+                                    <span id="confirmationTitle">Confirm Action</span>
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div id="confirmationWarningBox" class="alert alert-warning d-none">
+                                    <i class="bi bi-info-circle"></i>
+                                    <span id="confirmationWarning"></span>
+                                </div>
+                                <p id="confirmationMessage" class="mb-3">Are you sure you want to proceed?</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                    Cancel
+                                </button>
+                                <button type="button" class="btn btn-danger" id="confirmationConfirmBtn">
+                                    Confirm
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                this.modalElement = modal;
+            }
+            
+            setupEventListeners() {
+                const confirmBtn = this.modalElement.querySelector('#confirmationConfirmBtn');
+                confirmBtn.addEventListener('click', () => {
+                    if (this.onConfirm) {
+                        this.onConfirm();
+                    }
+                    this.close();
+                });
+            }
+            
+            delete(options) {
+                this.actionType = 'delete';
+                const title = options.title || 'Item';
+                this.setHeader('Confirm Delete', 'danger');
+                this.setTitle(`Delete ${title}`);
+                const itemName = options.itemName ? ` "${escapeHtml(options.itemName)}"` : '';
+                let message = `<strong>You are about to permanently delete${itemName}.</strong><br>`;
+                message += `This action <strong>cannot be undone</strong>.`;
+                const warnings = ['This operation is permanent and irreversible.'];
+                this.setMessage(message);
+                this.setWarnings(warnings);
+                this.setConfirmButtonText('Delete', 'danger');
+                this.onConfirm = options.onConfirm;
+                this.open();
+            }
+            
+            banOrSuspend(options) {
+                const action = options.action || 'suspend';
+                const isBan = action === 'ban';
+                const headerColor = isBan ? 'danger' : 'warning';
+                const actionLabel = isBan ? 'Ban' : 'Suspend';
+                this.actionType = action;
+                this.setHeader(`Confirm ${actionLabel}`, headerColor);
+                this.setTitle(`${actionLabel} User`);
+                const itemName = options.itemName ? ` "${escapeHtml(options.itemName)}"` : '';
+                let message = `<strong>You are about to ${action}${itemName}.</strong>`;
+                const warnings = isBan 
+                    ? ['This is a severe action that should only be taken for serious violations.']
+                    : ['The user will be unable to access their account immediately.'];
+                this.setMessage(message);
+                this.setWarnings(warnings);
+                this.setConfirmButtonText(actionLabel, headerColor);
+                this.onConfirm = options.onConfirm;
+                this.open();
+            }
+            
+            forceClose(options) {
+                this.actionType = 'forceClose';
+                this.setHeader('Confirm Force Close', 'warning');
+                this.setTitle('Force Close');
+                const itemName = options.itemName ? ` "${escapeHtml(options.itemName)}"` : '';
+                let message = `<strong>You are about to force close${itemName}.</strong>`;
+                const warnings = ['This action will immediately close the relationship.'];
+                this.setMessage(message);
+                this.setWarnings(warnings);
+                this.setConfirmButtonText('Force Close', 'warning');
+                this.onConfirm = options.onConfirm;
+                this.open();
+            }
+            
+            approve(options) {
+                this.actionType = 'approve';
+                this.setHeader('Confirm Approval', 'success');
+                this.setTitle('Approve');
+                const itemName = options.itemName ? ` "${escapeHtml(options.itemName)}"` : '';
+                let message = `<strong>Approve${itemName}?</strong><br>Please review all details before approving.`;
+                const warnings = ['Make sure all information has been verified.'];
+                this.setMessage(message);
+                this.setWarnings(warnings);
+                this.setConfirmButtonText('Approve', 'success');
+                this.onConfirm = options.onConfirm;
+                this.open();
+            }
+            
+            reject(options) {
+                this.actionType = 'reject';
+                this.setHeader('Confirm Rejection', 'danger');
+                this.setTitle('Reject');
+                const itemName = options.itemName ? ` "${escapeHtml(options.itemName)}"` : '';
+                let message = `<strong>Reject${itemName}?</strong>`;
+                const warnings = ['Please ensure a reason has been provided.'];
+                this.setMessage(message);
+                this.setWarnings(warnings);
+                this.setConfirmButtonText('Reject', 'danger');
+                this.onConfirm = options.onConfirm;
+                this.open();
+            }
+            
+            confirm(options) {
+                this.actionType = 'generic';
+                const severity = options.severity || 'warning';
+                const title = options.title || 'Confirm';
+                this.setHeader(title, severity);
+                this.setTitle(title);
+                this.setMessage(options.message || 'Are you sure?');
+                if (options.warnings) {
+                    this.setWarnings(options.warnings);
+                }
+                this.setConfirmButtonText(options.confirmText || 'Confirm', severity);
+                this.onConfirm = options.onConfirm;
+                this.open();
+            }
+            
+            setHeader(title, color = 'warning') {
+                const header = this.modalElement.querySelector('#confirmationHeader');
+                header.classList.remove('bg-primary', 'bg-success', 'bg-warning', 'bg-danger', 'bg-info');
+                header.classList.add(`bg-${color}`);
+            }
+            
+            setTitle(title) {
+                const titleElement = this.modalElement.querySelector('#confirmationTitle');
+                titleElement.textContent = title;
+            }
+            
+            setMessage(message) {
+                const messageElement = this.modalElement.querySelector('#confirmationMessage');
+                messageElement.innerHTML = message;
+            }
+            
+            setWarnings(warnings) {
+                const warningBox = this.modalElement.querySelector('#confirmationWarningBox');
+                const warningContent = this.modalElement.querySelector('#confirmationWarning');
+                if (!warnings || warnings.length === 0) {
+                    warningBox.classList.add('d-none');
+                    return;
+                }
+                warningBox.classList.remove('d-none');
+                if (warnings.length === 1) {
+                    warningContent.textContent = warnings[0];
+                } else {
+                    const listHtml = warnings.map(w => `<li>${w}</li>`).join('');
+                    warningContent.innerHTML = `<ul class="mb-0 ps-3">${listHtml}</ul>`;
+                }
+            }
+            
+            setConfirmButtonText(text, color = 'danger') {
+                const confirmBtn = this.modalElement.querySelector('#confirmationConfirmBtn');
+                confirmBtn.textContent = text;
+                confirmBtn.classList.remove('btn-primary', 'btn-success', 'btn-warning', 'btn-danger', 'btn-info');
+                confirmBtn.classList.add(`btn-${color}`);
+            }
+            
+            open() {
+                if (this.modalInstance) {
+                    this.modalInstance.show();
+                }
+            }
+            
+            close() {
+                if (this.modalInstance) {
+                    this.modalInstance.hide();
+                }
+            }
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Global instance
+        const confirmDialog = new ConfirmationDialog();
+        
+        // Test functions
+        function logResult(action, confirmed) {
+            const resultsDiv = document.getElementById('testResults');
+            const timestamp = new Date().toLocaleTimeString();
+            const result = confirmed ? '✅ Confirmed' : '❌ Cancelled';
+            resultsDiv.innerHTML += `<p>[${timestamp}] ${action}: ${result}</p>`;
+        }
+        
+        function testDelete() {
+            confirmDialog.delete({
+                title: 'User',
+                itemName: 'john@example.com',
+                onConfirm: () => logResult('Delete', true)
+            });
+        }
+        
+        function testBan() {
+            confirmDialog.banOrSuspend({
+                action: 'ban',
+                itemName: 'user123',
+                onConfirm: () => logResult('Ban', true)
+            });
+        }
+        
+        function testSuspend() {
+            confirmDialog.banOrSuspend({
+                action: 'suspend',
+                itemName: 'user456',
+                onConfirm: () => logResult('Suspend', true)
+            });
+        }
+        
+        function testForceClose() {
+            confirmDialog.forceClose({
+                itemType: 'Position',
+                itemName: '#789',
+                onConfirm: () => logResult('Force Close', true)
+            });
+        }
+        
+        function testApprove() {
+            confirmDialog.approve({
+                itemType: 'Deposit',
+                itemName: '#123',
+                onConfirm: () => logResult('Approve', true)
+            });
+        }
+        
+        function testReject() {
+            confirmDialog.reject({
+                itemType: 'KYC',
+                itemName: 'kyc456',
+                onConfirm: () => logResult('Reject', true)
+            });
+        }
+        
+        function testGeneric() {
+            confirmDialog.confirm({
+                title: 'Test Confirmation',
+                message: 'This is a generic confirmation test',
+                confirmText: 'Test',
+                severity: 'info',
+                warnings: ['Warning 1', 'Warning 2'],
+                onConfirm: () => logResult('Generic', true)
+            });
+        }
+        
+        // Initialize status
+        window.addEventListener('load', () => {
+            const statusDiv = document.getElementById('componentStatus');
+            statusDiv.innerHTML = '<div class="alert alert-success"><i class="bi bi-check-circle"></i> Component loaded successfully! Click buttons to test.</div>';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing — ApexTrade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="index.html" class="navbar-brand">ApexTrade</a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="features.html">Features</a></li>
+            <li><a href="platform.html">Platform</a></li>
+            <li><a href="pricing.html" class="active">Pricing</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+            <button class="btn-login" onclick="window.location.href='/login'">Sign In</button>
+            <button class="btn-primary" onclick="window.location.href='/register'">Get Started</button>
+        </div>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <div class="section-tag">Pricing</div>
+    <h1>Simple, transparent pricing</h1>
+    <p>No hidden fees. No surprise charges. You know exactly what you pay and what you earn.</p>
+</div>
+
+<section>
+    <div class="pricing-grid">
+        <div class="pricing-card">
+            <h3>Starter</h3>
+            <div class="price">
+                <span class="currency">$</span>
+                <span class="amount">0</span>
+                <span class="period">/month</span>
+            </div>
+            <p class="pricing-description">Perfect for first-time investors. Start small, learn fast.</p>
+            <ul class="pricing-features">
+                <li>✓ Min. deposit $50</li>
+                <li>✓ 6% monthly returns</li>
+                <li>✓ 50+ trading pairs</li>
+                <li>✓ Automated strategy engine</li>
+                <li>✓ Email support</li>
+                <li>✓ Community forum</li>
+            </ul>
+            <button class="btn-secondary btn-block" onclick="window.location.href='/register'">Get Started Free</button>
+        </div>
+        <div class="pricing-card featured">
+            <div class="badge">Most Popular</div>
+            <h3>Gold</h3>
+            <div class="price">
+                <span class="currency">$</span>
+                <span class="amount">99</span>
+                <span class="period">/month</span>
+            </div>
+            <p class="pricing-description">For active investors who want more control and higher returns.</p>
+            <ul class="pricing-features">
+                <li>✓ Min. deposit $500</li>
+                <li>✓ 12% monthly returns</li>
+                <li>✓ Copy top 10 traders</li>
+                <li>✓ Advanced analytics suite</li>
+                <li>✓ Priority support (4h)</li>
+                <li>✓ Custom strategy builder</li>
+                <li>✓ Risk management tools</li>
+            </ul>
+            <button class="btn-primary btn-block" onclick="window.location.href='/register'">Start 30-Day Trial</button>
+        </div>
+        <div class="pricing-card">
+            <h3>Apex Elite</h3>
+            <div class="price">
+                <span class="currency">Custom</span>
+            </div>
+            <p class="pricing-description">For high-volume investors, funds, and institutions.</p>
+            <ul class="pricing-features">
+                <li>✓ Min. deposit $5,000</li>
+                <li>✓ Up to 24% monthly returns</li>
+                <li>✓ Dedicated account manager</li>
+                <li>✓ Exclusive elite trader access</li>
+                <li>✓ White-glove onboarding</li>
+                <li>✓ Custom API integrations</li>
+                <li>✓ SLA uptime guarantee</li>
+            </ul>
+            <button class="btn-secondary btn-block" onclick="window.location.href='contact.html'">Talk to an Advisor</button>
+        </div>
+    </div>
+
+    <div class="pricing-faq">
+        <h2>What's included in every plan</h2>
+        <div class="pricing-comparison">
+            <div class="comparison-item">
+                <h4>Performance Fee Model</h4>
+                <p>We only charge fees on profits — using a High-Water Mark model. If you don't earn, we don't charge. Typical fee: 10–15% of gains only.</p>
+            </div>
+            <div class="comparison-item">
+                <h4>No Lock-in, Ever</h4>
+                <p>Withdraw your funds at any time. No lock-up periods. No penalties. Your money remains yours — always. Withdrawals processed within 24 hours.</p>
+            </div>
+            <div class="comparison-item">
+                <h4>Security Included</h4>
+                <p>Every plan includes AES-256 encryption, 2FA, cold storage, and SOC 2 compliance. Enterprise-grade security is not an add-on — it's the baseline.</p>
+            </div>
+            <div class="comparison-item">
+                <h4>Real Support</h4>
+                <p>Starter gets email support. Gold gets priority 4-hour response. Elite gets a dedicated account manager available via phone, email, and chat.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+            <p>&copy; 2026 ApexTrade. All rights reserved. Investing carries risk.</p>
+            <div class="footer-bottom-links">
+                <a href="index.html">Home</a>
+                <a href="features.html">Features</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
+

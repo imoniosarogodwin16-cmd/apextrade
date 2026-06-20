@@ -1,0 +1,7 @@
+{
+  "name": "apextrade/frontend",
+  "description": "ApexTrade PHP Frontend",
+  "require": {
+    "php": "^8.0"
+  }
+}

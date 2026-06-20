@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security — ApexTrade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="index.html" class="navbar-brand">ApexTrade</a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="features.html">Features</a></li>
+            <li><a href="platform.html">Platform</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="security.html" class="active">Security</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+            <button class="btn-login" onclick="window.location.href='/login'">Sign In</button>
+            <button class="btn-primary" onclick="window.location.href='/register'">Get Started</button>
+        </div>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <div class="section-tag">Security</div>
+    <h1>Your security is non-negotiable</h1>
+    <p>We protect your assets with the same standards used by the world's top financial institutions — and then some.</p>
+</div>
+
+<section>
+    <div class="security-grid">
+        <div class="security-item">
+            <h4>🔐 AES-256 Encryption</h4>
+            <p>All data at rest and in transit is encrypted using AES-256 — military-grade encryption. Zero unencrypted data ever leaves or enters our systems.</p>
+        </div>
+        <div class="security-item">
+            <h4>🛡️ Two-Factor Authentication</h4>
+            <p>Multiple 2FA options including Google Authenticator, hardware keys, and SMS. Mandatory for withdrawals and account changes.</p>
+        </div>
+        <div class="security-item">
+            <h4>🏦 95% Cold Storage</h4>
+            <p>The vast majority of assets are held in offline, air-gapped cold wallets. Multi-signature requirements for any fund movement.</p>
+        </div>
+        <div class="security-item">
+            <h4>✅ SOC 2 Type II Audited</h4>
+            <p>Independently audited and certified. We comply with the highest security, availability, and confidentiality control standards.</p>
+        </div>
+        <div class="security-item">
+            <h4>🔍 Real-Time Threat Monitoring</h4>
+            <p>24/7 automated threat detection with human oversight. Every anomaly is flagged and reviewed. Instant account lockdown on suspicious activity.</p>
+        </div>
+        <div class="security-item">
+            <h4>📱 IP Whitelisting</h4>
+            <p>Restrict API access to trusted IPs. View full login history and active sessions. Revoke any session instantly from the security dashboard.</p>
+        </div>
+        <div class="security-item">
+            <h4>🌐 DDoS Protection</h4>
+            <p>Enterprise-grade DDoS mitigation backed by global CDN infrastructure. Geographically distributed servers ensure 99.99% uptime even under attack.</p>
+        </div>
+        <div class="security-item">
+            <h4>⚡ Fraud Detection</h4>
+            <p>Machine learning-based fraud detection monitors every transaction in real time. Unusual patterns trigger immediate review before funds move.</p>
+        </div>
+        <div class="security-item">
+            <h4>🔑 OAuth 2.0 & API Security</h4>
+            <p>All API access uses OAuth 2.0 with short-lived tokens. Rate limiting and request validation prevent unauthorized access at every endpoint.</p>
+        </div>
+    </div>
+
+    <div class="security-certifications">
+        <h2>Our Certifications</h2>
+        <div class="certifications-grid">
+            <div class="cert-item">
+                <h5>SOC 2 Type II</h5>
+                <p>Security, availability, and confidentiality controls independently verified</p>
+            </div>
+            <div class="cert-item">
+                <h5>ISO 27001</h5>
+                <p>International standard for information security management systems</p>
+            </div>
+            <div class="cert-item">
+                <h5>PCI DSS</h5>
+                <p>Payment card industry data security standards compliance</p>
+            </div>
+            <div class="cert-item">
+                <h5>GDPR Compliant</h5>
+                <p>Full compliance with European data protection and privacy regulations</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+            <p>&copy; 2026 ApexTrade. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="index.html">Home</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
+

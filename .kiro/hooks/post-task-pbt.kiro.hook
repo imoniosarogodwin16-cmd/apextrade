@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run property tests for ChartSVG",
+  "description": "Run property-based tests for ChartSVG",
+  "version": "1",
+  "when": {
+    "type": "postTaskExecution"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm test -- --run --reporter=verbose",
+    "timeout": 120000
+  }
+}

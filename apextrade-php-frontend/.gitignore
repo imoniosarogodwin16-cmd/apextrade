@@ -1,0 +1,28 @@
+# Environment configuration
+.env
+
+# Composer dependencies
+/vendor/
+
+# Logs
+/logs/*.log
+
+# Cache
+/cache/
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — ApexTrade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="index.html" class="navbar-brand">ApexTrade</a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="features.html">Features</a></li>
+            <li><a href="platform.html">Platform</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+            <button class="btn-login" onclick="window.location.href='/login'">Sign In</button>
+            <button class="btn-primary" onclick="window.location.href='/register'">Get Started</button>
+        </div>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <div class="section-tag">Contact Us</div>
+    <h1>We're real people. Let's talk.</h1>
+    <p>Whether you have a question, want to explore our Elite plan, or just need help getting started — we're here.</p>
+</div>
+
+<section>
+    <div class="contact-container">
+        <div class="contact-info">
+            <div class="contact-card">
+                <h4>📧 General Support</h4>
+                <a href="mailto:support@apextrade.com">support@apextrade.com</a>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">24–48h response for Starter users</p>
+            </div>
+            <div class="contact-card">
+                <h4>💼 Sales & Enterprise</h4>
+                <a href="mailto:sales@apextrade.com">sales@apextrade.com</a>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">For Elite plans, institutional accounts, and custom solutions</p>
+            </div>
+            <div class="contact-card">
+                <h4>🔧 Technical Support</h4>
+                <a href="mailto:tech@apextrade.com">tech@apextrade.com</a>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">API help, integration issues, developer queries</p>
+            </div>
+            <div class="contact-card">
+                <h4>🌐 Community</h4>
+                <div class="social-links">
+                    <a href="https://twitter.com" target="_blank">Twitter / 𝕏 →</a>
+                    <a href="https://discord.com" target="_blank">Discord Community →</a>
+                    <a href="https://telegram.org" target="_blank">Telegram Group →</a>
+                </div>
+            </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <h2>Send us a message</h2>
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="What can we help you with?" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Tell us more..." rows="6" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-block">Send Message</button>
+        </form>
+    </div>
+
+    <div class="faq-section">
+        <h2>Quick answers</h2>
+        <div class="faq-grid">
+            <div class="faq-item-simple">
+                <h4>How fast do you respond?</h4>
+                <p>Starter users: 24–48 hours. Gold users: within 4 hours. Elite users: dedicated manager available directly.</p>
+            </div>
+            <div class="faq-item-simple">
+                <h4>Can I upgrade my plan?</h4>
+                <p>Yes, anytime. Upgrades take effect immediately. You only pay the difference for the current billing period.</p>
+            </div>
+            <div class="faq-item-simple">
+                <h4>Is there a free trial?</h4>
+                <p>The Gold plan includes a 30-day free trial. No credit card required to start. Cancel anytime.</p>
+            </div>
+            <div class="faq-item-simple">
+                <h4>How do I report a security issue?</h4>
+                <p>Email security@apextrade.com immediately. We take all reports seriously and reward responsible disclosure.</p>
+            </div>
+            <div class="faq-item-simple">
+                <h4>Do you have an affiliate program?</h4>
+                <p>Yes — email partners@apextrade.com for details. Earn commission for every verified referral you bring us.</p>
+            </div>
+            <div class="faq-item-simple">
+                <h4>Where is ApexTrade based?</h4>
+                <p>Our team is globally distributed with operations in London, Dubai, and Singapore. We serve investors in 80+ countries.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+            <p>&copy; 2026 ApexTrade. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="index.html">Home</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="security.html">Security</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
+

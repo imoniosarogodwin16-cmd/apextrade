@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run tests after task execution",
+  "description": "Run unit tests to verify ChartSVG implementation",
+  "version": "1",
+  "when": {
+    "type": "postTaskExecution"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm test -- --run",
+    "timeout": 60000
+  }
+}

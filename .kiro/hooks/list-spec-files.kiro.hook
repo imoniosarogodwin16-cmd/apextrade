@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "List Spec Files",
+  "description": "Create hook to list files in spec directory",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "cd .kiro/specs/apextrade-laravel-backend && ls -la"
+  }
+}

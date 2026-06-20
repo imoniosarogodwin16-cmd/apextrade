@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation Dialog Examples - ApexTrade Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            padding: 2rem;
+            background: #f8f9fa;
+        }
+        .example-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+        }
+        .example-button {
+            margin-right: 1rem;
+            margin-bottom: 1rem;
+        }
+        code {
+            background: #f8f9fa;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-lg">
+        <h1 class="mb-4">
+            <i class="bi bi-question-circle"></i> Confirmation Dialog Examples
+        </h1>
+
+        <!-- Delete Examples -->
+        <div class="example-section">
+            <h2><i class="bi bi-trash"></i> Delete Confirmations</h2>
+            <p>Confirm deletion of resources. Shows warning that action is permanent and irreversible.</p>
+
+            <div class="mb-3">
+                <h5>Delete User</h5>
+                <button class="btn btn-danger example-button" onclick="exampleDeleteUser()">
+                    <i class="bi bi-trash"></i> Delete User
+                </button>
+                <pre><code>confirmDelete({
+    title: 'User',
+    itemName: 'john@example.com',
+    onConfirm: () => {
+        // Submit form or call API
+        window.location.href = '/admin/api/delete-user.php?id=123';
+    }
+});</code></pre>
+            </div>
+
+            <div class="mb-3">
+                <h5>Delete Deposit Address</h5>
+                <button class="btn btn-danger example-button" onclick="exampleDeleteAddress()">
+                    <i class="bi bi-trash"></i> Delete Address
+                </button>
+                <pre><code>confirmDelete({
+    title: 'Deposit Address',
+    itemName: 'Bitcoin - 1A1z7agoat...',
+    warnings: ['All historical records will be preserved'],
+    onConfirm: () => {
+        // Handle deletion
+    }
+});</code></pre>
+            </div>
+
+            <div class="mb-3">
+                <h5>Delete Investment Package</h5>
+                <button class="btn btn-danger example-button" onclick="exampleDeletePackage()">
+                    <i class="bi bi-trash"></i> Delete Package
+                </button>
+            </div>
+        </div>
+
+        <!-- Ban/Suspend Examples -->
+        <div class="example-section">
+            <h2><i class="bi bi-ban"></i> Ban & Suspend Confirmations</h2>
+            <p>Confirm account actions with appropriate warnings about severity.</p>
+
+            <div class="mb-3">
+                <h5>Ban User Account</h5>
+                <button class="btn btn-danger example-button" onclick="exampleBanUser()">
+                    <i class="bi bi-ban"></i> Ban User
+                </button>
+                <pre><code>confirmBanOrSuspend({
+    action: 'ban',
+    itemName: 'john@example.com',
+    onConfirm: () => {
+        // Handle ban
+        document.getElementById('banForm').submit();
+    }
+});</code></pre>
+            </div>
+
+            <div class="mb-3">
+                <h5>Suspend User Account</h5>
+                <button class="btn btn-warning example-button" onclick="exampleSuspendUser()">
+                    <i class="bi bi-pause-circle"></i> Suspend User
+                </button>
+                <pre><code>confirmBanOrSuspend({
+    action: 'suspend',
+    itemName: 'john@example.com',
+    onConfirm: () => {
+        // Handle suspension
+        document.getElementById('suspendForm').submit();
+    }
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- Force Close Examples -->
+        <div class="example-section">
+            <h2><i class="bi bi-x-circle"></i> Force Close Confirmations</h2>
+            <p>Confirm force-closing of positions or relationships.</p>
+
+            <div class="mb-3">
+                <h5>Force Close Copy Trading Position</h5>
+                <button class="btn btn-warning example-button" onclick="exampleForceClosePosition()">
+                    <i class="bi bi-x-circle"></i> Force Close Position
+                </button>
+                <pre><code>confirmForceClose({
+    itemType: 'Copy Trading Position',
+    itemName: 'Position #456',
+    onConfirm: () => {
+        // Handle force close
+        apiRequest('/api/v1/admin/copy-trading/positions/456/force-close', 'POST');
+    }
+});</code></pre>
+            </div>
+
+            <div class="mb-3">
+                <h5>Pause Trader</h5>
+                <button class="btn btn-warning example-button" onclick="examplePauseTrader()">
+                    <i class="bi bi-pause-circle"></i> Pause Trader
+                </button>
+            </div>
+        </div>
+
+        <!-- Approve Examples -->
+        <div class="example-section">
+            <h2><i class="bi bi-check-circle"></i> Approval Confirmations</h2>
+            <p>Confirm approvals of applications, transactions, and submissions.</p>
+
+            <div class="mb-3">
+                <h5>Approve Deposit</h5>
+                <button class="btn btn-success example-button" onclick="exampleApproveDeposit()">
+                    <i class="bi bi-check-circle"></i> Approve Deposit
+                </button>
+                <pre><code>confirmApprove({
+    itemType: 'Deposit',
+    itemName: 'Deposit #789',
+    details: 'Amount: $1000 USD&lt;br&gt;Network: ERC20&lt;br&gt;From: john@example.com',
+    onConfirm: () => {
+        apiRequest('/api/v1/admin/deposits/789/approve', 'POST');
+    }
+});</code></pre>
+            </div>
+
+            <div class="mb-3">
+                <h5>Approve Trader Application</h5>
+                <button class="btn btn-success example-button" onclick="exampleApproveTradingApp()">
+                    <i class="bi bi-check-circle"></i> Approve Application
+                </button>
+            </div>
+
+            <div class="mb-3">
+                <h5>Approve KYC</h5>
+                <button class="btn btn-success example-button" onclick="exampleApproveKyc()">
+                    <i class="bi bi-check-circle"></i> Approve KYC
+                </button>
+            </div>
+        </div>
+
+        <!-- Reject Examples -->
+        <div class="example-section">
+            <h2><i class="bi bi-x-circle"></i> Rejection Confirmations</h2>
+            <p>Confirm rejection of submissions and applications.</p>
+
+            <div class="mb-3">
+                <h5>Reject Deposit</h5>
+                <button class="btn btn-outline-danger example-button" onclick="exampleRejectDeposit()">
+                    <i class="bi bi-x-circle"></i> Reject Deposit
+                </button>
+                <pre><code>confirmReject({
+    itemType: 'Deposit',
+    itemName: 'Deposit #789',
+    onConfirm: () => {
+        // Usually paired with reason modal
+        apiRequest('/api/v1/admin/deposits/789/reject', 'POST', {
+            reason: document.getElementById('rejectReason').value
+        });
+    }
+});</code></pre>
+            </div>
+
+            <div class="mb-3">
+                <h5>Reject KYC</h5>
+                <button class="btn btn-outline-danger example-button" onclick="exampleRejectKyc()">
+                    <i class="bi bi-x-circle"></i> Reject KYC
+                </button>
+            </div>
+
+            <div class="mb-3">
+                <h5>Reject Trader Application</h5>
+                <button class="btn btn-outline-danger example-button" onclick="exampleRejectTraderApp()">
+                    <i class="bi bi-x-circle"></i> Reject Application
+                </button>
+            </div>
+        </div>
+
+        <!-- Generic Examples -->
+        <div class="example-section">
+            <h2><i class="bi bi-question-circle"></i> Generic Confirmations</h2>
+            <p>Create custom confirmations for any action.</p>
+
+            <div class="mb-3">
+                <h5>Custom Confirmation</h5>
+                <button class="btn btn-info example-button" onclick="exampleCustomConfirm()">
+                    <i class="bi bi-info-circle"></i> Custom Confirmation
+                </button>
+                <pre><code>confirmDialog.confirm({
+    title: 'Confirm Action',
+    message: 'Are you sure you want to proceed?',
+    confirmText: 'Proceed',
+    severity: 'info',
+    warnings: [
+        'This will affect multiple users',
+        'Changes will be logged in the audit trail'
+    ],
+    onConfirm: () => {
+        // Handle action
+    }
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- Integration Guide -->
+        <div class="example-section">
+            <h2><i class="bi bi-book"></i> Integration Guide</h2>
+            <p><strong>Location:</strong> See <code>CONFIRMATION_DIALOG_USAGE.md</code> for complete documentation.</p>
+            <p><strong>Component File:</strong> <code>/public/assets/js/components/confirmation.js</code></p>
+            <p><strong>Helper Functions:</strong> <code>/public/assets/js/admin.js</code></p>
+
+            <h5>Quick Start</h5>
+            <ol>
+                <li>The confirmation component is automatically loaded on all admin pages</li>
+                <li>Use <code>confirmDelete()</code>, <code>confirmBanOrSuspend()</code>, etc. functions</li>
+                <li>Pass options object with <code>title</code>, <code>itemName</code>, and <code>onConfirm</code> callback</li>
+                <li>Use <code>createFormSubmitCallback(formId)</code> for forms or <code>apiRequest()</code> for API calls</li>
+                <li>Show toast notifications for user feedback</li>
+            </ol>
+
+            <h5>Common Callback Patterns</h5>
+            <pre><code>// Pattern 1: Submit a form
+onConfirm: createFormSubmitCallback('myFormId')
+
+// Pattern 2: Make API call
+onConfirm: () => {
+    apiRequest('/api/v1/admin/endpoint', 'POST').then(() => {
+        showToast('Success', 'success');
+        setTimeout(() => window.location.reload(), 1500);
+    });
+}
+
+// Pattern 3: Redirect
+onConfirm: () => {
+    window.location.href = '/admin/target-page.php';
+}
+
+// Pattern 4: Inline function
+onConfirm: () => {
+    console.log('Action confirmed!');
+    // Any JavaScript code here
+}</code></pre>
+        </div>
+
+        <!-- Bootstrap Notice -->
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i>
+            <strong>Note:</strong> This is a demonstration page. The confirmation dialogs will not actually delete or modify anything.
+            Include Bootstrap 5 and the confirmation component in your pages to use these examples.
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Confirmation Component (for demonstration) -->
+    <script>
+        // Mock confirmation component for demo purposes
+        class ConfirmationDialog {
+            confirm(options) {
+                alert(`[${options.title}]\n\n${options.message}\n\nConfirm button: ${options.confirmText}`);
+            }
+            delete(options) {
+                alert(`[Delete ${options.title}]\n\nWill delete: ${options.itemName || 'item'}\n\nThis action cannot be undone!`);
+            }
+            banOrSuspend(options) {
+                const action = options.action === 'ban' ? 'Ban' : 'Suspend';
+                alert(`[${action}]\n\nWill ${options.action}: ${options.itemName || 'user'}`);
+            }
+            forceClose(options) {
+                alert(`[Force Close]\n\nWill force close: ${options.itemName || options.itemType}`);
+            }
+            approve(options) {
+                alert(`[Approve]\n\nWill approve ${options.itemType}: ${options.itemName || 'item'}`);
+            }
+            reject(options) {
+                alert(`[Reject]\n\nWill reject ${options.itemType}: ${options.itemName || 'item'}`);
+            }
+        }
+        
+        const confirmDialog = new ConfirmationDialog();
+        
+        // Helper functions
+        function showToast(message, type) {
+            console.log(`[Toast ${type}]: ${message}`);
+        }
+        
+        // Examples
+        function exampleDeleteUser() {
+            confirmDelete({
+                title: 'User',
+                itemName: 'john@example.com',
+                onConfirm: () => showToast('User deleted', 'success')
+            });
+        }
+        
+        function exampleDeleteAddress() {
+            confirmDelete({
+                title: 'Deposit Address',
+                itemName: 'Bitcoin - 1A1z7agoat...',
+                warnings: ['All historical records will be preserved'],
+                onConfirm: () => showToast('Address deleted', 'success')
+            });
+        }
+        
+        function exampleDeletePackage() {
+            confirmDelete({
+                title: 'Investment Package',
+                itemName: 'Premium Package',
+                onConfirm: () => showToast('Package deleted', 'success')
+            });
+        }
+        
+        function exampleBanUser() {
+            confirmBanOrSuspend({
+                action: 'ban',
+                itemName: 'john@example.com',
+                onConfirm: () => showToast('User banned', 'success')
+            });
+        }
+        
+        function exampleSuspendUser() {
+            confirmBanOrSuspend({
+                action: 'suspend',
+                itemName: 'john@example.com',
+                onConfirm: () => showToast('User suspended', 'success')
+            });
+        }
+        
+        function exampleForceClosePosition() {
+            confirmForceClose({
+                itemType: 'Copy Trading Position',
+                itemName: 'Position #456',
+                onConfirm: () => showToast('Position closed', 'success')
+            });
+        }
+        
+        function examplePauseTrader() {
+            confirmForceClose({
+                itemType: 'Trader',
+                itemName: 'trader123',
+                onConfirm: () => showToast('Trader paused', 'success')
+            });
+        }
+        
+        function exampleApproveDeposit() {
+            confirmApprove({
+                itemType: 'Deposit',
+                itemName: 'Deposit #789',
+                details: 'Amount: $1000 USD<br>Network: ERC20<br>From: john@example.com',
+                onConfirm: () => showToast('Deposit approved', 'success')
+            });
+        }
+        
+        function exampleApproveTradingApp() {
+            confirmApprove({
+                itemType: 'Trader Application',
+                itemName: 'trader456',
+                onConfirm: () => showToast('Application approved', 'success')
+            });
+        }
+        
+        function exampleApproveKyc() {
+            confirmApprove({
+                itemType: 'KYC Verification',
+                itemName: 'KYC #123',
+                onConfirm: () => showToast('KYC approved', 'success')
+            });
+        }
+        
+        function exampleRejectDeposit() {
+            confirmReject({
+                itemType: 'Deposit',
+                itemName: 'Deposit #789',
+                onConfirm: () => showToast('Deposit rejected', 'success')
+            });
+        }
+        
+        function exampleRejectKyc() {
+            confirmReject({
+                itemType: 'KYC Verification',
+                itemName: 'KYC #123',
+                onConfirm: () => showToast('KYC rejected', 'success')
+            });
+        }
+        
+        function exampleRejectTraderApp() {
+            confirmReject({
+                itemType: 'Trader Application',
+                itemName: 'trader456',
+                onConfirm: () => showToast('Application rejected', 'success')
+            });
+        }
+        
+        function exampleCustomConfirm() {
+            confirmDialog.confirm({
+                title: 'Confirm Custom Action',
+                message: 'Are you sure you want to proceed with this custom action?',
+                confirmText: 'Proceed',
+                severity: 'info',
+                warnings: [
+                    'This will affect multiple users',
+                    'Changes will be logged in the audit trail'
+                ],
+                onConfirm: () => showToast('Custom action confirmed', 'success')
+            });
+        }
+        
+        // Mock helper functions
+        function confirmDelete(options) { confirmDialog.delete(options); }
+        function confirmBanOrSuspend(options) { confirmDialog.banOrSuspend(options); }
+        function confirmForceClose(options) { confirmDialog.forceClose(options); }
+        function confirmApprove(options) { confirmDialog.approve(options); }
+        function confirmReject(options) { confirmDialog.reject(options); }
+        function createFormSubmitCallback(formId) { return () => console.log(`Submitting form: ${formId}`); }
+    </script>
+</body>
+</html>

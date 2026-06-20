@@ -1,0 +1,4 @@
+[2026-06-18 01:04:24] ERROR: Request exception - {"endpoint":"\/v5\/copytrading\/list-traders","attempt":1,"error":"cURL error: Resolving timed out after 3011 milliseconds"}
+[2026-06-18 01:04:37] ERROR: Request exception - {"endpoint":"\/v5\/copytrading\/list-traders","attempt":2,"error":"cURL error: Resolving timed out after 3003 milliseconds"}
+[2026-06-18 01:04:50] ERROR: Request exception - {"endpoint":"\/v5\/copytrading\/list-traders","attempt":3,"error":"cURL error: Resolving timed out after 3011 milliseconds"}
+[2026-06-18 01:25:54] ERROR: API error response - {"endpoint":"\/v5\/copytrading\/list-traders","status":404,"body":""}

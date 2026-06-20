@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traders CSS Test - ApexTrade</title>
+    <link rel="stylesheet" href="/assets/css/traders-modern.css">
+    <style>
+        :root {
+            --bg-primary: #0f1419;
+            --bg-card: #1a1f2e;
+            --text-primary: #ffffff;
+            --text-secondary: #b4bcd0;
+            --text-muted: #6b7280;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .test-section {
+            margin-bottom: 3rem;
+        }
+        
+        .test-label {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Traders Modern CSS Test Suite</h1>
+        
+        <!-- Stats Overview Test -->
+        <div class="test-section">
+            <div class="test-label">Stats Overview - Hover Effects & GPU Acceleration</div>
+            <div class="copy-stats-row">
+                <div class="copy-stat-card">
+                    <div class="copy-stat-icon users">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="copy-stat-content">
+                        <span class="copy-stat-value">12,458</span>
+                        <span class="copy-stat-label">Active Copiers</span>
+                    </div>
+                </div>
+                <div class="copy-stat-card">
+                    <div class="copy-stat-icon chart">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                        </svg>
+                    </div>
+                    <div class="copy-stat-content">
+                        <span class="copy-stat-value positive">+24.8%</span>
+                        <span class="copy-stat-label">Avg. 30d Return</span>
+                    </div>
+                </div>
+                <div class="copy-stat-card">
+                    <div class="copy-stat-icon wallet">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                            <line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                    </div>
+                    <div class="copy-stat-content">
+                        <span class="copy-stat-value">$42.5M</span>
+                        <span class="copy-stat-label">Total AUM</span>
+                    </div>
+                </div>
+                <div class="copy-stat-card">
+                    <div class="copy-stat-icon shield">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <div class="copy-stat-content">
+                        <span class="copy-stat-value">76%</span>
+                        <span class="copy-stat-label">Avg. Win Rate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Filters Test -->
+        <div class="test-section">
+            <div class="test-label">Search & Filters - Focus States</div>
+            <div class="traders-filters">
+                <form class="traders-search">
+                    <div class="search-input-wrap">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" class="search-input" placeholder="Search traders...">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </form>
+                <div class="filter-group">
+                    <select class="filter-select">
+                        <option>All Risk Levels</option>
+                        <option>Low Risk</option>
+                        <option>Medium Risk</option>
+                        <option>High Risk</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Best ROI (30d)</option>
+                        <option>Best ROI (1Y)</option>
+                        <option>Most AUM</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trader Cards Grid Test -->
+        <div class="test-section">
+            <div class="test-label">Trader Cards - Responsive Grid (4→3→2→1) & Hover Transforms</div>
+            <h2 class="section-title">Featured Traders</h2>
+            <div class="traders-grid">
+                <!-- Card 1 -->
+                <div class="trader-card">
+                    <div class="trader-card-header">
+                        <div class="trader-avatar avatar-purple">MS</div>
+                        <div class="trader-card-title">
+                            <h4>Marcus Sterling</h4>
+                            <span class="trader-username">@crypto_veteran</span>
+                        </div>
+                        <span class="grade-badge">A+</span>
+                    </div>
+                    
+                    <div class="primary-metric-compact">
+                        <span class="compact-metric-label">30-Day ROI</span>
+                        <span class="compact-metric-value positive">+28.5%</span>
+                    </div>
+                    
+                    <div class="trader-mini-stats">
+                        <div class="mini-stat">
+                            <span class="mini-stat-value positive">+8.2%</span>
+                            <span class="mini-stat-label">7d</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-value positive">+45.3%</span>
+                            <span class="mini-stat-label">90d</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-value positive">+156.2%</span>
+                            <span class="mini-stat-label">1y</span>
+                        </div>
+                    </div>
+                    
+                    <div class="social-proof-compact">
+                        <div class="proof-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                            </svg>
+                            <span>2,847 copiers</span>
+                        </div>
+                        <div class="proof-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <span>74% win rate</span>
+                        </div>
+                    </div>
+                    
+                    <div class="trader-badges-compact">
+                        <div class="risk-indicator-small risk-low">
+                            <span class="risk-dot"></span>
+                            Low
+                        </div>
+                        <div class="verification-badge-small verified">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Verified
+                        </div>
+                    </div>
+                    
+                    <div class="trader-card-actions">
+                        <button class="btn btn-secondary btn-sm">View</button>
+                        <button class="btn btn-primary btn-sm">Copy</button>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="trader-card">
+                    <div class="trader-card-header">
+                        <div class="trader-avatar avatar-green">SC</div>
+                        <div class="trader-card-title">
+                            <h4>Sarah Chen</h4>
+                            <span class="trader-username">@defi_master</span>
+                        </div>
+                        <span class="grade-badge">A</span>
+                    </div>
+                    
+                    <div class="primary-metric-compact">
+                        <span class="compact-metric-label">30-Day ROI</span>
+                        <span class="compact-metric-value positive">+22.1%</span>
+                    </div>
+                    
+                    <div class="trader-mini-stats">
+                        <div class="mini-stat">
+                            <span class="mini-stat-value positive">+6.8%</span>
+                            <span class="mini-stat-label">7d</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-value positive">+38.5%</span>
+                            <span class="mini-stat-label">90d</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-value positive">+128.9%</span>
+                            <span class="mini-stat-label">1y</span>
+                        </div>
+                    </div>
+                    
+                    <div class="social-proof-compact">
+                        <div class="proof-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                            </svg>
+                            <span>1,923 copiers</span>
+                        </div>
+                        <div class="proof-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <span>68% win rate</span>
+                        </div>
+                    </div>
+                    
+                    <div class="trader-badges-compact">
+                        <div class="risk-indicator-small risk-medium">
+                            <span class="risk-dot"></span>
+                            Medium
+                        </div>
+                        <div class="verification-badge-small verified">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Verified
+                        </div>
+                    </div>
+                    
+                    <div class="trader-card-actions">
+                        <button class="btn btn-secondary btn-sm">View</button>
+                        <button class="btn btn-primary btn-sm">Copy</button>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="trader-card">
+                    <div class="trader-card-header">
+                        <div class="trader-avatar avatar-gold">RK</div>
+                        <div class="trader-card-title">
+                            <h4>Raj Kumar</h4>
+                            <span class="trader-username">@futures_pro</span>
+                        </div>
+                        <span class="grade-badge">B+</span>
+                    </div>
+                    
+                    <div class="primary-metric-compact">
+                        <span class="compact-metric-label">30-Day ROI</span>
+                        <span class="compact-metric-value positive">+18.3%</span>
+                    </div>
+                    
+                    <div class="trader-mini-stats">
+                        <div class="mini-stat">
+                            <span class="mini-stat-value positive">+5.1%</span>
+                            <span class="mini-stat-label">7d</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-value positive">+32.7%</span>
+                            <span class="mini-stat-label">90d</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-value positive">+95.4%</span>
+                            <span class="mini-stat-label">1y</span>
+                        </div>
+                    </div>
+                    
+                    <div class="social-proof-compact">
+                        <div class="proof-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                            </svg>
+                            <span>1,456 copiers</span>
+                        </div>
+                        <div class="proof-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <span>71% win rate</span>
+                        </div>
+                    </div>
+                    
+                    <div class="trader-badges-compact">
+                        <div class="risk-indicator-small risk-high">
+                            <span class="risk-dot"></span>
+                            High
+                        </div>
+                    </div>
+                    
+                    <div class="trader-card-actions">
+                        <button class="btn btn-secondary btn-sm">View</button>
+                        <button class="btn btn-primary btn-sm">Copy</button>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="trader-card">
+                    <div class="trader-card-header">
+                        <div class="trader-avatar avatar-blue">EW</div>
+                        <div class="trader-card-title">
+                            <h4>Elena White</h4>
+                            <span class="trader-username">@swing_trader</span>
+                        </div>
+                    </div>
+                    
+                    <div class="primary-metric-compact">
+                        <span class="compact-metric-label">30-Day ROI</span>
+                        <span class="compact-metric-value positive">+15.7%</span>
+                    </div>
+                    
+                    <div class="trader-mini-stats">
+                        <div class="mini-stat">
+                            <span class="mini-stat-value positive">+4.2%</span>
+                            <span class="mini-stat-label">7d</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-value positive">+28.9%</span>
+                            <span class="mini-stat-label">90d</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-value positive">+82.3%</span>
+                            <span class="mini-stat-label">1y</span>
+                        </div>
+                    </div>
+                    
+                    <div class="social-proof-compact">
+                        <div class="proof-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                            </svg>
+                            <span>987 copiers</span>
+                        </div>
+                        <div class="proof-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <span>65% win rate</span>
+                        </div>
+                    </div>
+                    
+                    <div class="trader-badges-compact">
+                        <div class="risk-indicator-small risk-low-medium">
+                            <span class="risk-dot"></span>
+                            Low-Medium
+                        </div>
+                        <div class="verification-badge-small verified">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Verified
+                        </div>
+                    </div>
+                    
+                    <div class="trader-card-actions">
+                        <button class="btn btn-secondary btn-sm">View</button>
+                        <button class="btn btn-primary btn-sm">Copy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modal Test -->
+        <div class="test-section">
+            <div class="test-label">Copy Modal - Animation & Form Styling</div>
+            <button class="btn btn-primary" onclick="document.getElementById('testModal').classList.add('active')">
+                Open Copy Modal
+            </button>
+        </div>
+        
+        <!-- Testing Instructions -->
+        <div class="test-section" style="background: rgba(102, 126, 234, 0.1); padding: 2rem; border-radius: 12px; margin-top: 3rem;">
+            <h3 style="margin-top: 0;">✅ Testing Checklist</h3>
+            <ul style="line-height: 2;">
+                <li><strong>Hover Effects:</strong> Hover over stat cards and trader cards - should see smooth transitions (200-300ms)</li>
+                <li><strong>GPU Acceleration:</strong> Card transforms should be smooth at 60fps</li>
+                <li><strong>Responsive Grid:</strong> Resize window to see 4→3→2→1 column adaptation</li>
+                <li><strong>Focus States:</strong> Tab through inputs/buttons - should see clear focus indicators</li>
+                <li><strong>Touch Targets:</strong> All buttons meet 44x44px minimum on mobile</li>
+                <li><strong>Color Coding:</strong> Positive values (green), negative values (red), risk badges (green/yellow/red)</li>
+                <li><strong>Typography:</strong> Proper font weights and hierarchy throughout</li>
+                <li><strong>Accessibility:</strong> Check with keyboard navigation and screen reader</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Copy Modal -->
+    <div class="copy-modal-overlay" id="testModal">
+        <div class="copy-modal">
+            <div class="copy-modal-header">
+                <h3>Copy Trader</h3>
+                <button class="modal-close" onclick="document.getElementById('testModal').classList.remove('active')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="copy-modal-body">
+                <p>You are about to copy <strong>Marcus Sterling</strong></p>
+                
+                <div class="copy-form-group">
+                    <label for="copyAmount">Investment Amount ($)</label>
+                    <input type="number" id="copyAmount" min="100" value="1000" class="form-input">
+                    <span class="input-hint">Minimum: $100</span>
+                </div>
+                
+                <div class="copy-form-group">
+                    <label for="copyMode">Copy Mode</label>
+                    <select id="copyMode" class="form-select">
+                        <option>Smart Copy (Auto-adjust)</option>
+                        <option>Fixed Amount</option>
+                    </select>
+                </div>
+                
+                <div class="copy-summary">
+                    <div class="summary-row">
+                        <span>Trader's Current ROI (30d)</span>
+                        <span class="positive">+28.5%</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Estimated Monthly Return</span>
+                        <span>$285</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copy-modal-footer">
+                <button class="btn btn-secondary" onclick="document.getElementById('testModal').classList.remove('active')">Cancel</button>
+                <button class="btn btn-primary">Confirm Copy</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+RewriteEngine On
+
+# Prevent access to sensitive files
+RewriteRule ^\.env$ - [F,L]
+RewriteRule ^\.git - [F,L]
+
+# Don't rewrite if the file or directory exists
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Allow direct access to admin API folder
+RewriteRule ^admin/api/ - [L]
+
+# Route everything else through index.php
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# DirectoryIndex fallback
+DirectoryIndex index.php index.html

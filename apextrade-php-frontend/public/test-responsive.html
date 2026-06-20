@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Breakpoints Test - Copy Trading</title>
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/traders-modern.css">
+    <style>
+        /* Viewport size indicator */
+        .viewport-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(102, 126, 234, 0.9);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-weight: bold;
+            z-index: 10000;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Viewport size indicator -->
+    <div class="viewport-indicator">
+        Viewport: <span id="viewport-width"></span>px
+    </div>
+
+    <div class="container" style="padding: 2rem; max-width: 1400px; margin: 0 auto;">
+        <h1>Responsive Breakpoints Test</h1>
+        <p>Resize your browser window to test the responsive breakpoints:</p>
+        <ul style="margin-bottom: 2rem;">
+            <li><strong>&gt; 1200px:</strong> 4 columns</li>
+            <li><strong>&lt; 1200px:</strong> 3 columns</li>
+            <li><strong>&lt; 900px:</strong> 2 columns + vertical filter stack</li>
+            <li><strong>&lt; 600px:</strong> 1 column (single-column layout)</li>
+        </ul>
+
+        <!-- Stats Overview -->
+        <div class="copy-stats-row">
+            <div class="copy-stat-card">
+                <div class="copy-stat-icon users">👥</div>
+                <div class="copy-stat-content">
+                    <span class="copy-stat-value">2,847</span>
+                    <span class="copy-stat-label">Active Traders</span>
+                </div>
+            </div>
+            <div class="copy-stat-card">
+                <div class="copy-stat-icon chart">📈</div>
+                <div class="copy-stat-content">
+                    <span class="copy-stat-value positive">+24.8%</span>
+                    <span class="copy-stat-label">Avg. Return</span>
+                </div>
+            </div>
+            <div class="copy-stat-card">
+                <div class="copy-stat-icon wallet">💰</div>
+                <div class="copy-stat-content">
+                    <span class="copy-stat-value">$45.2M</span>
+                    <span class="copy-stat-label">Total AUM</span>
+                </div>
+            </div>
+            <div class="copy-stat-card">
+                <div class="copy-stat-icon shield">🛡️</div>
+                <div class="copy-stat-content">
+                    <span class="copy-stat-value">74.2%</span>
+                    <span class="copy-stat-label">Win Rate</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="traders-filters">
+            <div class="traders-search">
+                <div class="search-input-wrap">
+                    <input type="text" class="search-input" placeholder="Search traders...">
+                </div>
+            </div>
+            <div class="filter-group">
+                <select class="filter-select">
+                    <option>Sort by ROI</option>
+                    <option>Sort by AUM</option>
+                    <option>Sort by Win Rate</option>
+                </select>
+                <select class="filter-select">
+                    <option>All Risk Levels</option>
+                    <option>Low Risk</option>
+                    <option>Medium Risk</option>
+                    <option>High Risk</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Trader Grid -->
+        <div class="traders-grid">
+            <div class="trader-card">
+                <div class="trader-card-header">
+                    <div class="trader-avatar-placeholder">MS</div>
+                    <div class="trader-card-title">
+                        <h4>Marcus Sterling</h4>
+                        <span class="trader-username">@crypto_veteran</span>
+                    </div>
+                    <span class="grade-badge">A+</span>
+                </div>
+                <div class="primary-metric-compact">
+                    <span class="compact-metric-label">30d ROI</span>
+                    <span class="compact-metric-value positive">+24.8%</span>
+                </div>
+                <div class="trader-mini-stats">
+                    <div class="mini-stat">
+                        <span class="mini-stat-value positive">74.2%</span>
+                        <span class="mini-stat-label">Win Rate</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-value">1,234</span>
+                        <span class="mini-stat-label">Trades</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-value">2,847</span>
+                        <span class="mini-stat-label">Copiers</span>
+                    </div>
+                </div>
+                <div class="trader-card-actions">
+                    <button class="btn btn-outline">View Details</button>
+                    <button class="btn btn-primary">Copy Trade</button>
+                </div>
+            </div>
+
+            <div class="trader-card">
+                <div class="trader-card-header">
+                    <div class="trader-avatar-placeholder">SC</div>
+                    <div class="trader-card-title">
+                        <h4>Sarah Chen</h4>
+                        <span class="trader-username">@asia_trader_pro</span>
+                    </div>
+                    <span class="grade-badge">A</span>
+                </div>
+                <div class="primary-metric-compact">
+                    <span class="compact-metric-label">30d ROI</span>
+                    <span class="compact-metric-value positive">+18.5%</span>
+                </div>
+                <div class="trader-mini-stats">
+                    <div class="mini-stat">
+                        <span class="mini-stat-value positive">68.5%</span>
+                        <span class="mini-stat-label">Win Rate</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-value">892</span>
+                        <span class="mini-stat-label">Trades</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-value">1,523</span>
+                        <span class="mini-stat-label">Copiers</span>
+                    </div>
+                </div>
+                <div class="trader-card-actions">
+                    <button class="btn btn-outline">View Details</button>
+                    <button class="btn btn-primary">Copy Trade</button>
+                </div>
+            </div>
+
+            <div class="trader-card">
+                <div class="trader-card-header">
+                    <div class="trader-avatar-placeholder">AK</div>
+                    <div class="trader-card-title">
+                        <h4>Alex Kim</h4>
+                        <span class="trader-username">@momentum_king</span>
+                    </div>
+                    <span class="grade-badge">B+</span>
+                </div>
+                <div class="primary-metric-compact">
+                    <span class="compact-metric-label">30d ROI</span>
+                    <span class="compact-metric-value positive">+15.2%</span>
+                </div>
+                <div class="trader-mini-stats">
+                    <div class="mini-stat">
+                        <span class="mini-stat-value positive">65.8%</span>
+                        <span class="mini-stat-label">Win Rate</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-value">567</span>
+                        <span class="mini-stat-label">Trades</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-label">Copiers</span>
+                        <span class="mini-stat-value">891</span>
+                    </div>
+                </div>
+                <div class="trader-card-actions">
+                    <button class="btn btn-outline">View Details</button>
+                    <button class="btn btn-primary">Copy Trade</button>
+                </div>
+            </div>
+
+            <div class="trader-card">
+                <div class="trader-card-header">
+                    <div class="trader-avatar-placeholder">EM</div>
+                    <div class="trader-card-title">
+                        <h4>Emma Martinez</h4>
+                        <span class="trader-username">@euro_swing</span>
+                    </div>
+                    <span class="grade-badge">A-</span>
+                </div>
+                <div class="primary-metric-compact">
+                    <span class="compact-metric-label">30d ROI</span>
+                    <span class="compact-metric-value positive">+21.3%</span>
+                </div>
+                <div class="trader-mini-stats">
+                    <div class="mini-stat">
+                        <span class="mini-stat-value positive">72.1%</span>
+                        <span class="mini-stat-label">Win Rate</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-value">745</span>
+                        <span class="mini-stat-label">Trades</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-value">1,203</span>
+                        <span class="mini-stat-label">Copiers</span>
+                    </div>
+                </div>
+                <div class="trader-card-actions">
+                    <button class="btn btn-outline">View Details</button>
+                    <button class="btn btn-primary">Copy Trade</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copy Modal Test -->
+    <div class="copy-modal-overlay" id="copyModal">
+        <div class="copy-modal">
+            <div class="copy-modal-header">
+                <h3>Copy Marcus Sterling</h3>
+                <button class="modal-close" onclick="document.getElementById('copyModal').classList.remove('active')">✕</button>
+            </div>
+            <div class="copy-modal-body">
+                <p>Start copying this trader's trades automatically. You can adjust or stop copying at any time.</p>
+                
+                <div class="copy-form-group">
+                    <label>Investment Amount</label>
+                    <input type="number" class="form-input" placeholder="1000" min="100">
+                    <span class="input-hint">Minimum: $100</span>
+                </div>
+                
+                <div class="copy-form-group">
+                    <label>Copy Mode</label>
+                    <select class="form-select">
+                        <option>Smart Copy (Auto-adjust)</option>
+                        <option>Fixed Amount</option>
+                    </select>
+                </div>
+                
+                <div class="copy-summary">
+                    <div class="summary-row">
+                        <span>Investment Amount:</span>
+                        <span>$1,000</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Projected 30d Return:</span>
+                        <span class="positive">+$248</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copy-modal-footer">
+                <button class="btn btn-outline" onclick="document.getElementById('copyModal').classList.remove('active')">Cancel</button>
+                <button class="btn btn-primary">Confirm Copy Trade</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test button to open modal -->
+    <button class="btn btn-primary" onclick="document.getElementById('copyModal').classList.add('active')" 
+            style="position: fixed; bottom: 20px; left: 20px; z-index: 9999;">
+        Test Modal
+    </button>
+
+    <script>
+        // Update viewport width display
+        function updateViewportIndicator() {
+            const width = window.innerWidth;
+            document.getElementById('viewport-width').textContent = width;
+            
+            // Update indicator color based on breakpoint
+            const indicator = document.querySelector('.viewport-indicator');
+            if (width < 600) {
+                indicator.style.background = 'rgba(239, 68, 68, 0.9)'; // Mobile
+            } else if (width < 900) {
+                indicator.style.background = 'rgba(245, 158, 11, 0.9)'; // Tablet
+            } else if (width < 1200) {
+                indicator.style.background = 'rgba(16, 185, 129, 0.9)'; // Desktop
+            } else {
+                indicator.style.background = 'rgba(102, 126, 234, 0.9)'; // Large Desktop
+            }
+        }
+        
+        updateViewportIndicator();
+        window.addEventListener('resize', updateViewportIndicator);
+    </script>
+</body>
+</html>

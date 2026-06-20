@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run tests for ChartSVG",
+  "description": "Run unit tests for ChartSVG component",
+  "version": "1",
+  "when": {
+    "type": "postTaskExecution"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "cd assets\\js\\utils && npm test -- ChartSVG.test.js --run",
+    "timeout": 120000
+  }
+}

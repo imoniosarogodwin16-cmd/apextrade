@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple POST Test</title>
+</head>
+<body>
+    <h1>Testing POST to /login</h1>
+    
+    <h2>Test 1: Absolute Path</h2>
+    <form method="POST" action="/apextrade/apextrade-php-frontend/public/login">
+        <input type="email" name="email" value="test@example.com" placeholder="Email">
+        <input type="password" name="password" value="password123" placeholder="Password">
+        <button type="submit">POST to Absolute Path</button>
+    </form>
+    
+    <hr>
+    
+    <h2>Test 2: Relative Path</h2>
+    <form method="POST" action="login">
+        <input type="email" name="email" value="test@example.com" placeholder="Email">
+        <input type="password" name="password" value="password123" placeholder="Password">
+        <button type="submit">POST to Relative Path</button>
+    </form>
+    
+    <hr>
+    
+    <h2>Test 3: Current Directory</h2>
+    <form method="POST" action="./login">
+        <input type="email" name="email" value="test@example.com" placeholder="Email">
+        <input type="password" name="password" value="password123" placeholder="Password">
+        <button type="submit">POST to ./login</button>
+    </form>
+    
+    <p><a href="/apextrade/apextrade-php-frontend/public/test-routing.php">View Routing Debug Info</a></p>
+</body>
+</html>

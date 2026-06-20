@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexTrade — Grow Your Wealth With Confidence</title>
+    <meta name="description" content="ApexTrade is a professional crypto investment platform with automated strategies, copy trading, and bank-grade security.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="index.html" class="navbar-brand">ApexTrade</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="features.html">Features</a></li>
+            <li><a href="platform.html">Platform</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+            <button class="btn-login" onclick="window.location.href='/apextrade/apextrade-php-frontend/public/login'">Sign In</button>
+            <button class="btn-primary" onclick="window.location.href='/apextrade/apextrade-php-frontend/public/register'">Get Started</button>
+        </div>
+    </div>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-content">
+            <div class="hero-badge"><div class="dot"></div> Live — $2.4B+ in active trades</div>
+            <h1 class="hero-title">
+                Your money should<br>
+                work as hard as<br>
+                <span class="highlight">you do.</span>
+            </h1>
+            <p class="hero-subtitle">
+                ApexTrade gives everyday people access to professional-grade crypto investment tools. Automated strategies, expert copy trading, and real-time market intelligence — all in one place.
+            </p>
+            <div class="hero-actions">
+                <button class="btn-primary btn-large" onclick="window.location.href='/apextrade/apextrade-php-frontend/public/register'">
+                    Start Earning Free
+                </button>
+                <button class="btn-secondary btn-large" onclick="window.location.href='./platform.html'">
+                    See How It Works
+                </button>
+            </div>
+            <div class="hero-trust">
+                <div class="hero-trust-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    No experience needed
+                </div>
+                <div class="hero-trust-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    Start with $50
+                </div>
+                <div class="hero-trust-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    Withdraw anytime
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="floating-badge top">
+                <div class="dot green"></div>
+                <span>BTC/USDT +4.2% today</span>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-header">
+                    <span class="hero-card-title">Portfolio Value</span>
+                    <span class="hero-card-change">↑ +18.4% this month</span>
+                </div>
+                <div class="hero-card-value" id="portfolioValue">$24,381.50</div>
+                <svg class="mini-chart" viewBox="0 0 300 80" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#667eea" stop-opacity="0.2"/>
+                            <stop offset="100%" stop-color="#667eea" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M0,60 C20,55 40,45 60,42 C80,39 100,50 120,40 C140,30 160,35 180,20 C200,8 220,15 240,10 C260,5 280,8 300,4 L300,80 L0,80 Z" fill="url(#chartGrad)"/>
+                    <path d="M0,60 C20,55 40,45 60,42 C80,39 100,50 120,40 C140,30 160,35 180,20 C200,8 220,15 240,10 C260,5 280,8 300,4" fill="none" stroke="#667eea" stroke-width="2.5"/>
+                </svg>
+                <div class="hero-stats-grid">
+                    <div class="hero-stat">
+                        <span class="hero-stat-num purple">+6%</span>
+                        <div class="hero-stat-label">Starter ROI</div>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num gold">+12%</span>
+                        <div class="hero-stat-label">Gold ROI</div>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num green">+24%</span>
+                        <div class="hero-stat-label">Elite ROI</div>
+                    </div>
+                </div>
+            </div>
+            <div class="floating-badge bottom">
+                <div class="dot purple"></div>
+                <span>James R. earned $1,240 this week</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== TICKER BAR ====== -->
+<div class="ticker-bar">
+    <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-item">
+            <span class="ticker-symbol">BTC</span>
+            <span class="ticker-price" id="btcPrice">$67,420.00</span>
+            <span class="ticker-change up" id="btcChange">+2.4%</span>
+        </div>
+        <span class="ticker-divider">|</span>
+        <div class="ticker-item">
+            <span class="ticker-symbol">ETH</span>
+            <span class="ticker-price" id="ethPrice">$3,521.80</span>
+            <span class="ticker-change up" id="ethChange">+1.8%</span>
+        </div>
+        <span class="ticker-divider">|</span>
+        <div class="ticker-item">
+            <span class="ticker-symbol">BNB</span>
+            <span class="ticker-price" id="bnbPrice">$412.30</span>
+            <span class="ticker-change down" id="bnbChange">-0.5%</span>
+        </div>
+        <span class="ticker-divider">|</span>
+        <div class="ticker-item">
+            <span class="ticker-symbol">SOL</span>
+            <span class="ticker-price" id="solPrice">$178.90</span>
+            <span class="ticker-change up" id="solChange">+3.1%</span>
+        </div>
+        <span class="ticker-divider">|</span>
+        <div class="ticker-item">
+            <span class="ticker-symbol">XRP</span>
+            <span class="ticker-price" id="xrpPrice">$0.6240</span>
+            <span class="ticker-change up" id="xrpChange">+0.9%</span>
+        </div>
+        <span class="ticker-divider">|</span>
+        <div class="ticker-item">
+            <span class="ticker-symbol">ADA</span>
+            <span class="ticker-price">$0.4820</span>
+            <span class="ticker-change down">-1.2%</span>
+        </div>
+        <span class="ticker-divider">|</span>
+        <div class="ticker-item">
+            <span class="ticker-symbol">AVAX</span>
+            <span class="ticker-price">$38.40</span>
+            <span class="ticker-change up">+5.3%</span>
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <span class="ticker-divider">|</span>
+        <div class="ticker-item">
+            <span class="ticker-symbol">BTC</span>
+            <span class="ticker-price">$67,420.00</span>
+            <span class="ticker-change up">+2.4%</span>
+        </div>
+        <span class="ticker-divider">|</span>
+        <div class="ticker-item">
+            <span class="ticker-symbol">ETH</span>
+            <span class="ticker-price">$3,521.80</span>
+            <span class="ticker-change up">+1.8%</span>
+        </div>
+        <span class="ticker-divider">|</span>
+        <div class="ticker-item">
+            <span class="ticker-symbol">BNB</span>
+            <span class="ticker-price">$412.30</span>
+            <span class="ticker-change down">-0.5%</span>
+        </div>
+        <span class="ticker-divider">|</span>
+        <div class="ticker-item">
+            <span class="ticker-symbol">SOL</span>
+            <span class="ticker-price">$178.90</span>
+            <span class="ticker-change up">+3.1%</span>
+        </div>
+        <span class="ticker-divider">|</span>
+        <div class="ticker-item">
+            <span class="ticker-symbol">XRP</span>
+            <span class="ticker-price">$0.6240</span>
+            <span class="ticker-change up">+0.9%</span>
+        </div>
+        <span class="ticker-divider">|</span>
+        <div class="ticker-item">
+            <span class="ticker-symbol">ADA</span>
+            <span class="ticker-price">$0.4820</span>
+            <span class="ticker-change down">-1.2%</span>
+        </div>
+        <span class="ticker-divider">|</span>
+        <div class="ticker-item">
+            <span class="ticker-symbol">AVAX</span>
+            <span class="ticker-price">$38.40</span>
+            <span class="ticker-change up">+5.3%</span>
+        </div>
+    </div>
+</div>
+
+<!-- ====== STATS ====== -->
+<div class="stats-section">
+    <div class="stat-card">
+        <div class="stat-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+        </div>
+        <div class="stat-card-num">$2.4B+</div>
+        <div class="stat-card-label">Total Volume Traded</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+        </div>
+        <div class="stat-card-num">50,000+</div>
+        <div class="stat-card-label">Active Investors</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+        </div>
+        <div class="stat-card-num">99.99%</div>
+        <div class="stat-card-label">Platform Uptime</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+        </div>
+        <div class="stat-card-num">4.9 / 5</div>
+        <div class="stat-card-label">Average User Rating</div>
+    </div>
+</div>
+
+<!-- ====== HOW IT WORKS ====== -->
+<section>
+    <div class="section-header">
+        <div class="section-tag">How It Works</div>
+        <h2>Three steps to start growing</h2>
+        <p>We've made investing as simple as possible so you can focus on what matters — your financial future.</p>
+    </div>
+    <div class="steps-grid">
+        <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Create Your Account</h3>
+            <p>Sign up in under 2 minutes. No complicated forms. Verify your identity quickly and securely.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Fund Your Portfolio</h3>
+            <p>Deposit crypto or fiat. Choose your investment plan or copy a top-performing trader automatically.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Watch It Grow</h3>
+            <p>Track your returns in real time. Withdraw whenever you want. Reinvest to compound your gains.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ====== INVESTMENT PLANS ====== -->
+<section>
+    <div class="section-header">
+        <div class="section-tag">Investment Plans</div>
+        <h2>Pick a plan, start earning</h2>
+        <p>Transparent returns. No lock-in surprises. Every plan includes full access to our trading dashboard.</p>
+    </div>
+    <div class="plans-grid">
+        <div class="plan-card">
+            <div class="plan-name">Starter</div>
+            <div class="plan-roi">6<span>%</span></div>
+            <div class="plan-period">Monthly returns · Min. deposit $50</div>
+            <ul class="plan-features">
+                <li>Access to 50+ trading pairs</li>
+                <li>Automated strategy engine</li>
+                <li>Real-time portfolio dashboard</li>
+                <li>Email support (24h response)</li>
+                <li>Community forum access</li>
+            </ul>
+            <button class="btn-secondary btn-block" onclick="window.location.href='/apextrade/apextrade-php-frontend/public/register'">Get Started Free</button>
+        </div>
+        <div class="plan-card featured">
+            <div class="plan-badge">Most Popular</div>
+            <div class="plan-name">Gold</div>
+            <div class="plan-roi">12<span>%</span></div>
+            <div class="plan-period">Monthly returns · Min. deposit $500</div>
+            <ul class="plan-features">
+                <li>Everything in Starter</li>
+                <li>Copy top 10 traders</li>
+                <li>Advanced analytics suite</li>
+                <li>Priority support (4h response)</li>
+                <li>Custom strategy builder</li>
+                <li>Risk management tools</li>
+            </ul>
+            <button class="btn-primary btn-block" onclick="window.location.href='/apextrade/apextrade-php-frontend/public/register'">Start Gold Trial</button>
+        </div>
+        <div class="plan-card">
+            <div class="plan-name">Apex Elite</div>
+            <div class="plan-roi">24<span>%</span></div>
+            <div class="plan-period">Monthly returns · Min. deposit $5,000</div>
+            <ul class="plan-features">
+                <li>Everything in Gold</li>
+                <li>Dedicated account manager</li>
+                <li>Exclusive elite trader network</li>
+                <li>White-glove onboarding</li>
+                <li>Custom API integrations</li>
+                <li>SLA uptime guarantee</li>
+            </ul>
+            <button class="btn-secondary btn-block" onclick="window.location.href='contact.html'">Talk to an Advisor</button>
+        </div>
+    </div>
+</section>
+
+<!-- ====== COPY TRADING ====== -->
+<section>
+    <div class="section-header">
+        <div class="section-tag">Copy Trading</div>
+        <h2>Follow the best, earn like the best</h2>
+        <p>Our top traders have been vetted and verified. Copy their exact positions automatically with one click.</p>
+    </div>
+    <div class="traders-grid">
+        <div class="trader-card">
+            <div class="trader-header">
+                <div class="trader-avatar green">AK</div>
+                <div class="trader-info">
+                    <h4>Alex K.</h4>
+                    <span>Verified Master Trader</span>
+                </div>
+                <div class="trader-verified">✓</div>
+            </div>
+            <div class="trader-stats">
+                <div class="trader-stat">
+                    <div class="trader-stat-label">Win Rate</div>
+                    <div class="trader-stat-value green">87.3%</div>
+                </div>
+                <div class="trader-stat">
+                    <div class="trader-stat-label">Monthly Return</div>
+                    <div class="trader-stat-value green">+19.4%</div>
+                </div>
+                <div class="trader-stat">
+                    <div class="trader-stat-label">Total Trades</div>
+                    <div class="trader-stat-value">2,841</div>
+                </div>
+                <div class="trader-stat">
+                    <div class="trader-stat-label">Drawdown</div>
+                    <div class="trader-stat-value">-4.2%</div>
+                </div>
+            </div>
+            <p class="trader-followers">Followed by <strong>3,204 investors</strong></p>
+            <button class="btn-copy" onclick="window.location.href='/apextrade/apextrade-php-frontend/public/register'">Copy Alex →</button>
+        </div>
+        <div class="trader-card">
+            <div class="trader-header">
+                <div class="trader-avatar gold">SM</div>
+                <div class="trader-info">
+                    <h4>Sofia M.</h4>
+                    <span>Verified Master Trader</span>
+                </div>
+                <div class="trader-verified" style="color: var(--secondary);">✓</div>
+            </div>
+            <div class="trader-stats">
+                <div class="trader-stat">
+                    <div class="trader-stat-label">Win Rate</div>
+                    <div class="trader-stat-value gold">91.0%</div>
+                </div>
+                <div class="trader-stat">
+                    <div class="trader-stat-label">Monthly Return</div>
+                    <div class="trader-stat-value gold">+23.7%</div>
+                </div>
+                <div class="trader-stat">
+                    <div class="trader-stat-label">Total Trades</div>
+                    <div class="trader-stat-value">4,112</div>
+                </div>
+                <div class="trader-stat">
+                    <div class="trader-stat-label">Drawdown</div>
+                    <div class="trader-stat-value">-2.8%</div>
+                </div>
+            </div>
+            <p class="trader-followers">Followed by <strong>5,671 investors</strong></p>
+            <button class="btn-copy" onclick="window.location.href='/apextrade/apextrade-php-frontend/public/register'">Copy Sofia →</button>
+        </div>
+        <div class="trader-card">
+            <div class="trader-header">
+                <div class="trader-avatar blue">RJ</div>
+                <div class="trader-info">
+                    <h4>Ryan J.</h4>
+                    <span>Verified Master Trader</span>
+                </div>
+                <div class="trader-verified" style="color: var(--blue);">✓</div>
+            </div>
+            <div class="trader-stats">
+                <div class="trader-stat">
+                    <div class="trader-stat-label">Win Rate</div>
+                    <div class="trader-stat-value" style="color: var(--blue);">83.6%</div>
+                </div>
+                <div class="trader-stat">
+                    <div class="trader-stat-label">Monthly Return</div>
+                    <div class="trader-stat-value" style="color: var(--blue);">+15.2%</div>
+                </div>
+                <div class="trader-stat">
+                    <div class="trader-stat-label">Total Trades</div>
+                    <div class="trader-stat-value">1,987</div>
+                </div>
+                <div class="trader-stat">
+                    <div class="trader-stat-label">Drawdown</div>
+                    <div class="trader-stat-value">-6.1%</div>
+                </div>
+            </div>
+            <p class="trader-followers">Followed by <strong>2,089 investors</strong></p>
+            <button class="btn-copy" onclick="window.location.href='/apextrade/apextrade-php-frontend/public/register'">Copy Ryan →</button>
+        </div>
+    </div>
+</section>
+
+<!-- ====== WHY CHOOSE US ====== -->
+<section>
+    <div class="section-header">
+        <div class="section-tag">Why ApexTrade</div>
+        <h2>Built for people, not just traders</h2>
+        <p>We built the tools we wished existed — powerful enough for professionals, simple enough for beginners.</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-item">
+            <div class="feature-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+            </div>
+            <h3>Bank-Grade Security</h3>
+            <p>AES-256 encryption, 2FA, and 95% cold storage. Your funds are protected around the clock.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+            </div>
+            <h3>Fast Withdrawals</h3>
+            <p>Withdraw your funds within 24 hours — no hidden delays, no surprise lock-in periods.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="20" x2="12" y2="10"/>
+                    <line x1="18" y1="20" x2="18" y2="4"/>
+                    <line x1="6" y1="20" x2="6" y2="16"/>
+                </svg>
+            </div>
+            <h3>Transparent ROI</h3>
+            <p>Every return is tracked and audited. You see exactly what you earn, when you earn it.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🤝</div>
+            <h3>Copy Trading</h3>
+            <p>Mirror verified traders in real time. Their wins become your wins — automatically.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🌍</div>
+            <h3>200+ Crypto Assets</h3>
+            <p>Trade Bitcoin, Ethereum, and 200+ other cryptocurrencies across all major markets.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">💬</div>
+            <h3>24/7 Human Support</h3>
+            <p>Real people, not bots. Our support team is available around the clock to help you out.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ====== TESTIMONIALS ====== -->
+<section>
+    <div class="section-header">
+        <div class="section-tag">Real Stories</div>
+        <h2>People just like you are already winning</h2>
+        <p>Don't take our word for it. Here's what our investors say after their first few months.</p>
+    </div>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"I was skeptical at first — I've tried other platforms and lost money. But ApexTrade actually paid out. I've made more in 3 months here than in a whole year elsewhere."</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar a">MA</div>
+                <div>
+                    <div class="testimonial-name">Michael A. — Lagos, Nigeria</div>
+                    <div class="testimonial-earned">Earned $4,320 in 3 months</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Copy trading changed everything for me. I copy Sofia and just watch the returns come in. I don't need to know anything about charts or trading. It just works."</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar b">PL</div>
+                <div>
+                    <div class="testimonial-name">Priya L. — Dubai, UAE</div>
+                    <div class="testimonial-earned">Earned $8,750 in 6 months</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"The support team helped me set everything up in one call. Now my portfolio runs itself. The Gold plan is absolutely worth it — the returns speak for themselves."</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar c">DK</div>
+                <div>
+                    <div class="testimonial-name">David K. — London, UK</div>
+                    <div class="testimonial-earned">Earned $12,200 in 8 months</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== FAQ ====== -->
+<section>
+    <div class="section-header">
+        <div class="section-tag">FAQ</div>
+        <h2>Questions we get all the time</h2>
+        <p>Still unsure? Here are honest answers to the questions most new investors ask us.</p>
+    </div>
+    <div class="faq-list">
+        <div class="faq-item">
+            <button class="faq-question">
+                How does ApexTrade actually make money?
+                <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">We charge a small performance fee on profits — typically 10–15% of gains above the High-Water Mark. This means we only earn when you earn. No hidden monthly charges, no fees on deposits or withdrawals.</div>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                Is my money safe on ApexTrade?
+                <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">We hold 95% of assets in offline cold storage wallets, employ AES-256 encryption, and require 2FA on all accounts. We are SOC 2 Type II audited and fully compliant with financial regulations in our operating jurisdictions.</div>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                Can I withdraw my money at any time?
+                <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Yes. There are no lock-in periods. You can initiate a withdrawal at any time and funds are processed within 24 hours. We believe your money is yours — always.</div>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                What is copy trading and how does it work?
+                <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Copy trading lets you automatically mirror the trades of a verified expert. When they open a position, yours opens proportionally. When they close, yours closes. You set your allocation and risk limits — we handle the rest.</div>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                What is the minimum investment to start?
+                <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">You can start with as little as $50 on the Starter plan. We believe access to professional investment tools shouldn't require a large starting capital. Grow at your own pace.</div>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                Do I need trading experience?
+                <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Not at all. Our automated strategies and copy trading features are designed for people with zero trading experience. If you want to learn, we have educational resources. If you just want returns, our tools handle the complexity for you.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== CTA BANNER ====== -->
+<div style="padding: 2rem; max-width: 1200px; margin: 0 auto;">
+    <div class="cta-banner">
+        <div class="section-tag" style="margin: 0 auto 1.25rem;">Join 50,000+ investors</div>
+        <h2>Ready to make your money work harder?</h2>
+        <p>Create your free account today. No credit card required. Start with as little as $50 and see real returns in your first month.</p>
+        <div class="cta-actions">
+            <button class="btn-primary btn-large" onclick="window.location.href='/apextrade/apextrade-php-frontend/public/register'">Create Free Account</button>
+            <button class="btn-secondary btn-large" onclick="window.location.href='pricing.html'">View Plans</button>
+        </div>
+    </div>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="footer-logo">Apex<span>Trade</span></span>
+                <p>Professional crypto investment tools for everyone. Transparent, secure, and built to grow your wealth over the long term.</p>
+                <div class="footer-socials">
+                    <a href="https://twitter.com" target="_blank" class="footer-social">𝕏</a>
+                    <a href="https://discord.com" target="_blank" class="footer-social">D</a>
+                    <a href="https://telegram.org" target="_blank" class="footer-social">T</a>
+                    <a href="https://linkedin.com" target="_blank" class="footer-social">in</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>Product</h5>
+                <ul>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="platform.html">Platform</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="/apextrade/apextrade-php-frontend/public/register">Get Started</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Security</h5>
+                <ul>
+                    <li><a href="security.html">How We Protect You</a></li>
+                    <li><a href="security.html">Certifications</a></li>
+                    <li><a href="contact.html">Report an Issue</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Support</h5>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html">FAQ</a></li>
+                    <li><a href="/apextrade/apextrade-php-frontend/public/login">Sign In</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ApexTrade. All rights reserved. Investing carries risk. Past performance is not indicative of future results.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Risk Disclaimer</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

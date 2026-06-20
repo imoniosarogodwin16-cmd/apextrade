@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform — ApexTrade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="index.html" class="navbar-brand">ApexTrade</a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="features.html">Features</a></li>
+            <li><a href="platform.html" class="active">Platform</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+            <button class="btn-login" onclick="window.location.href='/login'">Sign In</button>
+            <button class="btn-primary" onclick="window.location.href='/register'">Get Started</button>
+        </div>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <div class="section-tag">The Platform</div>
+    <h1>Professional tools for serious investors</h1>
+    <p>Access the full ApexTrade platform from web, mobile, or API. Every tool is built for speed, reliability, and clarity.</p>
+</div>
+
+<section>
+    <div class="platform-grid">
+        <div class="platform-card">
+            <h3>🖥️ Web Terminal</h3>
+            <p>A full-featured trading terminal that runs in any modern browser. No installation. No downloads. Just open and trade.</p>
+            <ul>
+                <li>✓ Advanced TradingView charting</li>
+                <li>✓ One-click order execution</li>
+                <li>✓ Live portfolio management</li>
+                <li>✓ Real-time market data streaming</li>
+            </ul>
+            <a href="/register" class="link-arrow">Launch Terminal →</a>
+        </div>
+        <div class="platform-card">
+            <h3>📱 Mobile App</h3>
+            <p>Native iOS and Android apps with the full power of the desktop platform in your pocket. Built for traders on the go.</p>
+            <ul>
+                <li>✓ Full feature parity with desktop</li>
+                <li>✓ Push notifications for alerts</li>
+                <li>✓ Biometric login (Face ID / Fingerprint)</li>
+                <li>✓ Offline portfolio viewing</li>
+            </ul>
+            <a href="contact.html" class="link-arrow">Coming Soon →</a>
+        </div>
+        <div class="platform-card">
+            <h3>🔌 REST API</h3>
+            <p>A complete REST API for developers. Build custom integrations, trading bots, and reporting tools with our comprehensive documentation.</p>
+            <ul>
+                <li>✓ Full market data endpoints</li>
+                <li>✓ Order management API</li>
+                <li>✓ Account and portfolio API</li>
+                <li>✓ Sandbox environment for testing</li>
+            </ul>
+            <a href="contact.html" class="link-arrow">Request API Access →</a>
+        </div>
+        <div class="platform-card">
+            <h3>⚡ WebSocket Streams</h3>
+            <p>Real-time data streams for live prices, order book updates, and trade execution notifications. Sub-100ms latency guaranteed.</p>
+            <ul>
+                <li>✓ Live price tick streams</li>
+                <li>✓ Order book depth updates</li>
+                <li>✓ Trade execution confirmations</li>
+                <li>✓ Portfolio balance changes</li>
+            </ul>
+            <a href="contact.html" class="link-arrow">View Docs →</a>
+        </div>
+    </div>
+</section>
+
+<div style="padding: 2rem; max-width: 1200px; margin: 0 auto;">
+    <div class="cta-banner">
+        <h2>Ready to get on the platform?</h2>
+        <p>Your account is free. No commitments. Explore the full platform before you invest a single dollar.</p>
+        <div class="cta-actions">
+            <button class="btn-primary btn-large" onclick="window.location.href='/register'">Create Free Account</button>
+            <button class="btn-secondary btn-large" onclick="window.location.href='pricing.html'">View Plans</button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+            <p>&copy; 2026 ApexTrade. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="index.html">Home</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
+

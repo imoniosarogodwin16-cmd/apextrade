@@ -1,0 +1,7 @@
+[2026-06-18 01:48:25] ERROR: API error response - {"endpoint":"\/api\/v5\/copytrading\/public-lead-traders","status":400,"body":"{\"code\":\"51000\",\"data\":[],\"msg\":\"Parameter sortType error\"}"}
+[2026-06-18 01:50:39] ERROR: API error response - {"endpoint":"\/api\/v5\/copytrading\/public-lead-traders","status":400,"body":"{\"code\":\"51000\",\"data\":[],\"msg\":\"Parameter state error\"}"}
+[2026-06-18 08:17:57] ERROR: Request exception - {"endpoint":"\/api\/v5\/copytrading\/public-lead-traders","attempt":1,"error":"cURL error: SSL connection timeout"}
+[2026-06-18 08:18:01] ERROR: Request exception - {"endpoint":"\/api\/v5\/copytrading\/public-lead-traders","attempt":2,"error":"cURL error: SSL connection timeout"}
+[2026-06-18 08:18:05] ERROR: Request exception - {"endpoint":"\/api\/v5\/copytrading\/public-lead-traders","attempt":3,"error":"cURL error: Failed to connect to www.okx.com port 443 after 3006 ms: Timeout was reached"}
+[2026-06-18 08:57:40] ERROR: Request exception - {"endpoint":"\/api\/v5\/copytrading\/public-lead-traders","attempt":1,"error":"cURL error: Resolving timed out after 3012 milliseconds"}
+[2026-06-18 16:34:42] ERROR: Request exception - {"endpoint":"\/api\/v5\/copytrading\/public-lead-traders","attempt":1,"error":"cURL error: Failed to connect to www.okx.com port 443 after 3001 ms: Timeout was reached"}
